@@ -1,4 +1,6 @@
 ```
+Conn    Molex   47346-0001         USB-µB   $0.85     1
+  Datasheet: https://www.mouser.com/datasheet/2/276/0473460001_IO_CONNECTORS-229243.pdf
 LDO     Micrel  MIC5355-S4YMME     MSOP-8   $0.60@1   1
   Datasheet: https://www.mouser.com/datasheet/2/268/mic5355_6-779175.pdf
 Vseq    TI      LM3880MFX-1AE      SOT-23-5 $1.30@1   1
@@ -25,5 +27,5 @@ ADC     TI      ADC081C021CIMM     MSOP-8   $1.61@1   2
 Vtr     ON Semi FXMA108BQX         QFN-20   $1.38@1   2
   Datasheet: https://www.fairchildsemi.com/datasheets/FX/FXMA108.pdf
 
-BOM: 0.59+12.12+0.34+1.33+7.40+1.09*2+1.45*2+1.61*2+1.99*2 = 34.05 USD
+BOM: 0.85+0.60+1.30+12.12+0.34+1.33+7.40+1.09*2+1.45*2+1.61*2+1.99*2 = 36.22 USD
 ```
