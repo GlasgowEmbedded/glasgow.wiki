@@ -1,4 +1,8 @@
 ```
+LDO     Micrel  MIC5355-S4YMME     MSOP-8   $0.60@1   1
+  Datasheet: https://www.mouser.com/datasheet/2/268/mic5355_6-779175.pdf
+Vseq    TI      LM3880MFX-1AE      SOT-23-5 $1.30@1   1
+  Datasheet: http://www.ti.com/lit/ds/symlink/lm3880.pdf
 USB If  Cypress CY7C68013A-56LTXC  QFN-56   $12.12@1  1
   Datasheet: http://www.cypress.com/file/138911/download
 EEPROM  ON Semi CAT24C256WI-GT3    SOIC-8   $0.34@1   1
@@ -21,5 +25,5 @@ ADC     TI      ADC081C021CIMM     MSOP-8   $1.61@1   2
 Vtr     ON Semi FXMA108BQX         QFN-20   $1.38@1   2
   Datasheet: https://www.fairchildsemi.com/datasheets/FX/FXMA108.pdf
 
-BOM: 12.12+0.34+1.33+7.40+1.09*2+1.45*2+1.61*2+1.99*2 = 33.46 USD
+BOM: 0.59+12.12+0.34+1.33+7.40+1.09*2+1.45*2+1.61*2+1.99*2 = 34.05 USD
 ```
