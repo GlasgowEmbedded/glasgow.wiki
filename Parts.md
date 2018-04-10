@@ -3,7 +3,7 @@ Conn    Molex   47346-0001         USB-µB   $0.85     1
   Datasheet: https://www.mouser.com/datasheet/2/276/0473460001_IO_CONNECTORS-229243.pdf
 LDO     Micrel  MIC5355-S4YMME     MSOP-8   $0.60@1   1
   Datasheet: https://www.mouser.com/datasheet/2/268/mic5355_6-779175.pdf
-Vseq    TI      LM3880MFX-1AE      SOT-23-5 $1.30@1   1
+Vseq    TI      LM3880MFX-1AF      SOT-23-5 $1.30@1   1
   Datasheet: http://www.ti.com/lit/ds/symlink/lm3880.pdf
 USB If  Cypress CY7C68013A-56LTXC  QFN-56   $12.12@1  1
   Datasheet: http://www.cypress.com/file/138911/download
