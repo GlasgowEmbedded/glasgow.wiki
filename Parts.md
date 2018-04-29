@@ -15,6 +15,7 @@ EEPROM  ON Semi CAT24M01WI-GT3     SOIC-8   $1.33@1   1
   Addresses:  1010010+1010011
 FPGA    Lattice ICE40UP5K-SG48ITR  QFN-48   $7.40@1   1
   Datasheet: https://www.mouser.com/datasheet/2/225/iCE40%20UltraPlus%20Family%20Data%20Sheet-1149905.pdf
+  Addresses:  0001000
 Vadj    TI      TPS73101DBVR       SOT-23-5 $1.09@1   2
   Datasheet: http://www.ti.com/lit/ds/symlink/tps731.pdf
 DAC     TI      DAC081C081CIMK     TSOT-6   $1.45@1   2
