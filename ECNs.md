@@ -6,7 +6,7 @@ Items that impact functionality and should be retrofit to existing units are mar
 
 * Added FB1 ferrite bead to VBUS
 * ❗[<sup>1</sup>](#revc0-fix-1) Added R41 and R42 1kΩ discharge resistors for VIO buses.
-* ❗[<sup>2</sup>](#revc0-fix-2) Replaced TCA9534 with PCA6408 and removed level shifters
+* ❗[<sup>2</sup>](#revc0-fix-2) Replaced TCA9534 with PCA6408 (U5, U19) and removed level shifters (U32, U33, R36-R39)
 
 # Required fixes for existing units
 
