@@ -31,7 +31,7 @@ AND/OR A side:
 * Add a jumper between pins 2 and 7 of U33
 * Add a jumper between pins 3 and 6 of U33
 
-Note: this will introduce about 50mV / 30µA of leakage into Vio on whichever side(s) the modification is performed on, when Vio is off. This could be resolved by replacing the TCA9534 with a PCA6408, but the pinout has some slight differences that would require additional rework.
+Note: this will introduce about 50mV / 50µA of leakage into Vio on whichever side(s) the modification is performed on, when Vio is off. This could be resolved by replacing the TCA9534 with a PCA6408, but the pinout has some slight differences that would require additional rework.
 
 [<img src="https://user-images.githubusercontent.com/98387/53827598-d61be800-3fbe-11e9-9837-81efc3867e47.jpg" width=300>](https://user-images.githubusercontent.com/98387/53827598-d61be800-3fbe-11e9-9837-81efc3867e47.jpg)
 
