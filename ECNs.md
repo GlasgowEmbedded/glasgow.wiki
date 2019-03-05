@@ -1,6 +1,31 @@
-Items that impact functionality and should be retrofit to existing units are marked with ❗.
+# Changes between revisions
+
+Items that impact functionality and should be retrofit to existing units are marked with ❗ (see the .
 
 ## revC1
 
 * Added FB1 ferrite bead to VBUS
-* ❗ Added R41 and R42 1kΩ discharge resistors for VIO buses.
+* ❗[<sup>1</sup>](#revc0-fix-1) Added R41 and R42 1kΩ discharge resistors for VIO buses.
+* ❗[<sup>2</sup>](#revc0-fix-2) Replaced TCA9534 with PCA6408 and removed level shifters
+
+# Required fixes for existing units
+
+## revC0 Fix 1
+* Add 1kΩ discharge resistors between pins 2 and 4 of J2 and J3 (the A/B port connectors).
+
+## revC0 Fix 2
+*At least one* of the following modifications must be performed:
+
+B side:
+
+* Remove U32, R36, R37
+* Add a jumper between pins 2 and 7 of U32
+* Add a jumper between pins 3 and 6 of U32
+
+AND/OR A side:
+
+* Remove U33, R38, R39
+* Add a jumper between pins 2 and 7 of U33
+* Add a jumper between pins 3 and 6 of U33
+
+Note: this will introduce about 50mV / 30µA of leakage into Vio on whichever side(s) the modification is performed on, when Vio is off. This could be resolved by replacing the TCA9534 with a PCA6408, but the pinout has some slight differences that would require additional rework.
