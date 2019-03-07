@@ -11,12 +11,22 @@ Items that impact functionality and should be retrofit to existing units are mar
 # Required fixes for existing units
 
 ## revC0 Fix 1
+### Problem
+We have no explicit way to drain charge on decoupling on Vio, and the load intrinsic to Glawgow itself would require up to one second of discharge time. We need to drain Vio before configuring the FPGA, as otherwise the FPGA unconfigured state would cause all I/O pins to drive high.
+
+### Fix
+
 * Add 1kΩ discharge resistors between pins 2 and 4 of J2 and J3 (the A/B port connectors).
 
 [<img src="https://user-images.githubusercontent.com/98387/53827582-d0260700-3fbe-11e9-8595-98d5db4fe017.jpg" width=300>](https://user-images.githubusercontent.com/98387/53827582-d0260700-3fbe-11e9-8595-98d5db4fe017.jpg)
 [<img src="https://user-images.githubusercontent.com/98387/53827591-d3b98e00-3fbe-11e9-9744-42ec2d0abc1f.jpg" width=300>](https://user-images.githubusercontent.com/98387/53827591-d3b98e00-3fbe-11e9-9744-42ec2d0abc1f.jpg)
 
 ## revC0 Fix 2
+### Problem
+The TCA9517 level shifters cannot be connected B-side to B-side, or else they go into oscillation. The datasheet warns that this is not a supported configuration, but does not explain the oscillation behavior. A misunderstanding of how the shifters operate internally led us to conclude that B-side to B-side would be acceptable for our application anyway. This causes the I²C bus to lock up when both Vio sides are powered and either TCA9534 is addressed, requiring a manual power cycle. It turns out the TCA9534s can operate with the I²C bus at a different voltage with minimal leakage backwards into Vio, so removing one level shifter is the simplest fix. PCA6408 is an alternate software-compatible part that features built-in I²C level shifting.
+
+### Fix
+
 *At least one* of the following modifications must be performed:
 
 B side:
@@ -34,4 +44,3 @@ AND/OR A side:
 Note: this will introduce about 50mV / 50µA of leakage into Vio on whichever side(s) the modification is performed on, when Vio is off. This could be resolved by replacing the TCA9534 with a PCA6408, but the pinout has some slight differences that would require additional rework.
 
 [<img src="https://user-images.githubusercontent.com/98387/53827598-d61be800-3fbe-11e9-9837-81efc3867e47.jpg" width=300>](https://user-images.githubusercontent.com/98387/53827598-d61be800-3fbe-11e9-9837-81efc3867e47.jpg)
-
