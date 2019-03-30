@@ -7,7 +7,7 @@ Items that impact functionality and should be retrofit to existing units are mar
 * Added FB1 ferrite bead to VBUS
 * ❗[<sup>1</sup>](#revc0-fix-1) Added R41 and R42 1kΩ discharge resistors for VIO buses.
 * ❗[<sup>2</sup>](#revc0-fix-2) Replaced TCA9534 with PCA6408 (U5, U19) and removed level shifters (U32, U33, R36-R39)
-* ❗[<sup>3</sup>](#revc0-fix-3) Changed value of R10 (SYNC pull-up) to 1K.
+* ❗[<sup>3</sup>](#revc0-fix-3) Added level shifter to SYNC pin
 
 # Required fixes for existing units
 
@@ -48,7 +48,7 @@ Note: this will introduce about 50mV / 50µA of leakage into Vio on whichever si
 
 ## revC0 Fix 3
 ### Problem
-R10 is too low; revB used a LED driver pin on the iCE40 to drive SYNC, but revC doesn't have those any more. This only matters if you plan to use the SYNC functionality.
+R10 is too low; revB used a LED driver pin on the iCE40 to drive SYNC, but revC doesn't have those any more. This only matters if you plan to use the SYNC functionality. revC1 has a level shifter instead.
 
 ### Fix
-Replace R10 (to the right of the iCE40) with a 1k resistor.
+Replace R10 (to the right of the iCE40) with a 1k resistor. This is not fully equivalent to the revC1 shifter implementation, but allows basic SYNC functionality and should work with revC1 bitstreams.
