@@ -1,6 +1,6 @@
 # Changes between revisions
 
-Items that impact functionality and should be retrofit to existing units are marked with ❗ (see the linked fix). Items that impact functionality and cannot be retrofitted to existing units are marked with ⚠ (see the linked note).
+Items that impact functionality and for which a retrofit is required for existing units are marked with ❗ (see the linked fix). Items that impact functionality and cannot be retrofitted to existing units are marked with ⚠ (see the linked note).
 
 ## revC1
 
