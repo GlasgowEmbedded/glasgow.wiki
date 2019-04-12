@@ -9,9 +9,10 @@ Items that impact functionality and for which a retrofit is required for existin
 * ❗[<sup>2</sup>](#revc0-fix-2) Replaced TCA9534 with PCA6408 (U5, U19) and removed level shifters (U32, U33, R36-R39)
 * ❗[<sup>3</sup>](#revc0-fix-3) Added level shifter to SYNC pin
 * Changed AUX connector from 1.27mm pitch to 2.54mm pitch
-* ⚠[<sup>1</sup>](#revc0-note-1) Connected spare FPGA pin to CLKREF
 * Updated LED resistor values to match brightness
-
+* Added additional testpoints to the rear
+* ⚠[<sup>1</sup>](#revc0-note-1) Connected spare FPGA pin to CLKREF
+* ⚠[<sup>2</sup>](#revc0-note-2) Added ESD protection to I/Os, SYNC, AUX
 
 # Required fixes for existing units
 
@@ -57,6 +58,11 @@ R10 is too low; revB used a LED driver pin on the iCE40 to drive SYNC, but revC 
 ### Fix
 Replace R10 (to the right of the iCE40) with a 1k resistor. This is not fully equivalent to the revC1 shifter implementation, but allows basic SYNC functionality and should work with revC1 bitstreams.
 
-# Non-actionable notes
+# Non-actionable or optionable notes
 ## revC0 Note 1
 On revC0, the PLL attached to the FX2 I/O bank can only be used with CLKREF as an input, because it takes over that I/O cell and the only way to keep CLKREF accessible is routing it through the PLL's bypass output. RevC1 routes CLKREF to an additional spare FPGA pin, so that the PLL may be used with any input by applets.
+
+## revC0 Note 2
+RevC0 had no ESD protection on external connectors.
+
+Retrofitting the same protection IC is not viable as it is a tiny package, but revC0 users concerned about ESD may instead opt to add equivalent protection on their own. Since all 8 I/O pins on each connector have an adjacent GND pin on the other row, one option is to just solder a TVS diode across each pair (e.g. [ESD5Z5.0T1G](https://www.onsemi.com/pub/Collateral/ESD5Z2.5T1-D.PDF), which is used for SYNC and AUX on revC1), as well as across SYNC and (optionally) also from each AUX pin to GND.
