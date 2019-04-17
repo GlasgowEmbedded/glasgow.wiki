@@ -1,6 +1,6 @@
 # Changes between revisions
 
-Items that impact functionality and for which a retrofit is required for existing units are marked with ❗ (see the linked fix). Items that impact functionality and cannot be retrofitted to existing units are marked with ⚠ (see the linked note). Items marked ℹ️ impact functionality but are optional to implement for existing units, depending on user requirements.
+Items that impact functionality and for which a retrofit is required for existing units are marked with ❗ (see the linked fix). Items that impact functionality and cannot be retrofitted to existing units are marked with ⚠ (see the linked note). Items marked 🛈 impact functionality but are optional to implement for existing units, depending on user requirements.
 
 ## revC1
 
@@ -12,13 +12,13 @@ Items that impact functionality and for which a retrofit is required for existin
 * Updated LED resistor values to match brightness
 * Added additional testpoints to the rear
 * ⚠[<sup>1</sup>](#revc0-note-1) Connected spare FPGA pin to CLKREF
-* ℹ️[<sup>1</sup>](#revc0-info-1) Added ESD protection
+* 🛈[<sup>1</sup>](#revc0-info-1) Added ESD protection
 
 # Required fixes for existing units
 
 ## revC0 Fix 1
 ### Problem
-We have no explicit way to drain charge on decoupling on Vio, and the load intrinsic to Glawgow itself would require up to one second of discharge time. We need to drain Vio before configuring the FPGA, as otherwise the FPGA unconfigured state would cause all I/O pins to drive high.
+We have no explicit way to drain charge on decoupling on Vio, and the load intrinsic to Glasgow itself would require up to one second of discharge time. We need to drain Vio before configuring the FPGA, as otherwise the FPGA unconfigured state would cause all I/O pins to drive high.
 
 ### Fix
 
