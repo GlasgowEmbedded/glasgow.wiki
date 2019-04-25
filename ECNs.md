@@ -8,11 +8,14 @@ Items that impact functionality and for which a retrofit is required for existin
 * ❗[<sup>1</sup>](#revc0-fix-1) Added R41 and R42 1kΩ discharge resistors for VIO buses.
 * ❗[<sup>2</sup>](#revc0-fix-2) Replaced TCA9534 with PCA6408 (U5, U19) and removed level shifters (U32, U33, R36-R39)
 * ❗[<sup>3</sup>](#revc0-fix-3) Added level shifter to SYNC pin
+* ⚠[<sup>1</sup>](#revc0-note-1) Connected spare FPGA pin to CLKREF
+* 🛈[<sup>1</sup>](#revc0-info-1) Added ESD protection
 * Changed AUX connector from 1.27mm pitch to 2.54mm pitch
 * Updated LED resistor values to match brightness
 * Added additional testpoints to the rear
-* ⚠[<sup>1</sup>](#revc0-note-1) Connected spare FPGA pin to CLKREF
-* 🛈[<sup>1</sup>](#revc0-info-1) Added ESD protection
+* Replaced MIC5355-S4YMME with TLV73312PQDRVRQ1 & TLV75533PDRVR
+* Added LEDs to indicate Vio power state
+* Increased mounting hole size from 3.2mm to 3.5mm
 
 # Required fixes for existing units
 
